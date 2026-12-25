@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "571840659055",
+    "project_id": "new-1db8e",
+    "storage_bucket": "new-1db8e.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:571840659055:android:cef42c291ac1ffac35979a",
+        "android_client_info": {
+          "package_name": "com.example.sms_proxy_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCfjut0-OCnpu5KT1ekdX1CPujSML1FVg8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:571840659055:android:c8091cb965afc66635979a",
+        "android_client_info": {
+          "package_name": "com.example.testapi"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCfjut0-OCnpu5KT1ekdX1CPujSML1FVg8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

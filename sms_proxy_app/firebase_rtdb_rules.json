@@ -3,14 +3,17 @@
     "licenses": {
       ".read": true,
       "$licenseKey": {
-        ".write": true
+        ".write": "auth != null && root.child('users/' + auth.uid + '/role').val() === 'admin'",
+        "boundDeviceId": {
+          ".write": "(auth != null && root.child('users/' + auth.uid + '/role').val() === 'admin') || ((!data.exists() || data.val() === '') && newData.isString() && newData.val().length > 0)"
+        }
       }
     },
     "device_requests": {
-      ".read": true,
+      ".read": "auth != null && root.child('users/' + auth.uid + '/role').val() === 'admin'",
       "$deviceId": {
         ".read": true,
-        ".write": true
+        ".write": "(auth != null && root.child('users/' + auth.uid + '/role').val() === 'admin') || ((!data.exists() || (data.child('status').val() !== 'approved' && data.child('status').val() !== 'suspended')) && newData.child('deviceId').val() === $deviceId && (newData.child('status').val() === 'pending' || newData.child('status').val() === 'suspended'))"
       }
     },
     "users": {
@@ -21,8 +24,12 @@
     },
     "sms_queue": {
       "$proxyId": {
+        ".indexOn": ["status", "senderUid"],
         ".read": true,
-        ".write": true
+        "$msgId": {
+          ".write": "newData.exists() && newData.hasChildren(['senderUid', 'to', 'body', 'status', 'createdAt', 'updatedAt']) && (newData.child('status').val() === 'queued' || newData.child('status').val() === 'processing' || newData.child('status').val() === 'sent' || newData.child('status').val() === 'failed')",
+          ".validate": "newData.child('to').isString() && newData.child('to').val().length > 0 && newData.child('body').isString() && newData.child('body').val().length > 0 && ((!data.exists() && newData.child('status').val() === 'queued') || (data.exists() && ((data.child('status').val() === 'queued' && newData.child('status').val() === 'processing') || (data.child('status').val() === 'processing' && (newData.child('status').val() === 'sent' || newData.child('status').val() === 'failed')))))"
+        }
       }
     }
   }

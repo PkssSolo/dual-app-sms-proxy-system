@@ -1,0 +1,77 @@
+Flutter crash report.
+Please report a bug at https://github.com/flutter/flutter/issues.
+
+## command
+
+flutter analyze testapi
+
+## exception
+
+_Exception: Exception: analysis server exited with code -1073740791 and output:
+[stderr] ../../runtime/vm/zone.cc: 96: error: Out of memory.
+[stderr] version=2.19.3 (stable) (Tue Feb 28 15:52:19 2023 +0000) on "windows_x64"
+[stderr] pid=14356, thread=16580, isolate_group=main(00000202B6E9BCC0), isolate=(nil)(0000000000000000)
+[stderr] os=windows, arch=x64, comp=no, sim=no
+[stderr] isolate_instructions=202b5890000, vm_instructions=7ff76f3b6a70
+[stdout] {"event":"server.connected","params":{"version":"1.33.4","pid":14356}}
+[stderr]   pc 0x00007ff76f5d7bd2 fp 0x000000cff5ffdbf0 Dart_IsPrecompiledRuntime+0x236452
+[stderr] -- End of DumpStackTrace
+[stderr] === Crash occurred when compiling dart:core_RegExp__matcher in optimizing JIT mode in RangeAnalysis pass
+[stderr] ../../runtime/vm/zone.cc: 96: error: Out of memory.
+[stderr] Aborting re-entrant request for stack trace.
+
+```
+```
+
+## flutter doctor
+
+```
+[✓] Flutter (Channel stable, 3.7.6, on Microsoft Windows [Version 10.0.19044.1466], locale ar-YE)
+    • Flutter version 3.7.6 on channel stable at C:\flutter\flutter
+    • Upstream repository https://github.com/flutter/flutter.git
+    • Framework revision 12cb4eb7a0 (3 years, 10 months ago), 2023-03-01 10:29:26 -0800
+    • Engine revision ada363ee93
+    • Dart version 2.19.3
+    • DevTools version 2.20.1
+
+[✓] Windows Version (Installed version of Windows is version 10 or higher)
+
+[✗] Android toolchain - develop for Android devices
+    ✗ Unable to locate Android SDK.
+      Install Android Studio from: https://developer.android.com/studio/index.html
+      On first launch it will assist you in installing the Android SDK components.
+      (or visit https://flutter.dev/docs/get-started/install/windows#android-setup for detailed instructions).
+      If the Android SDK has been installed to a custom location, please use
+      `flutter config --android-sdk` to update to that location.
+
+
+[✓] Chrome - develop for the web
+    • Chrome at C:\Users\PC LAND\AppData\Local\Google\Chrome\Application\chrome.exe
+
+[!] Visual Studio - develop for Windows (Visual Studio Community 2022 17.0.0)
+    • Visual Studio at C:\Program Files\Microsoft Visual Studio\2022\Community
+    • Visual Studio Community 2022 version 17.0.31903.59
+    ✗ Visual Studio is missing necessary components. Please re-run the Visual Studio installer for the "Desktop development with C++" workload, and include these components:
+        MSVC v142 - VS 2019 C++ x64/x86 build tools
+         - If there are multiple build tool versions available, install the latest
+        C++ CMake tools for Windows
+        Windows 10 SDK
+
+[!] Android Studio (not installed)
+    • Android Studio not found; download from https://developer.android.com/studio/index.html
+      (or visit https://flutter.dev/docs/get-started/install/windows#android-setup for detailed instructions).
+
+[✓] VS Code, 64-bit edition (version 1.83.1)
+    • VS Code at C:\Program Files\Microsoft VS Code
+    • Flutter extension version 3.140.0
+
+[✓] Connected device (3 available)
+    • Windows (desktop) • windows • windows-x64    • Microsoft Windows [Version 10.0.19044.1466]
+    • Chrome (web)      • chrome  • web-javascript • Google Chrome 158.0.8127.38
+    • Edge (web)        • edge    • web-javascript • Microsoft Edge 92.0.902.67
+
+[✓] HTTP Host Availability
+    • All required HTTP hosts are available
+
+! Doctor found issues in 3 categories.
+```
